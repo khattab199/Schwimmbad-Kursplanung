@@ -1,0 +1,107 @@
+﻿<UserControl x:Class="SchwimmbadWPF.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="Auto"
+             Width="Auto">
+
+    <StackPanel>
+
+        <TextBlock Text="Dashboard"
+                   FontSize="30"
+                   FontWeight="Bold"
+                   Foreground="#12345A"/>
+
+        <TextBlock Text="Willkommen in der Schwimmbad-Kursplanung"
+                   FontSize="15"
+                   Foreground="#667085"
+                   Margin="0,8,0,25"/>
+
+        <UniformGrid Columns="2" Rows="2">
+
+            <Border Background="White"
+                    CornerRadius="10"
+                    Padding="25"
+                    Margin="0,0,15,15">
+
+                <StackPanel>
+                    <TextBlock Text="Schwimmkurse"
+                               FontSize="17"
+                               Foreground="#667085"/>
+
+                    <TextBlock
+                        x:Name="txtAnzahlKurse"
+                        Text="12"
+                               FontSize="36"
+                               FontWeight="Bold"
+                               Foreground="#12345A"
+                               Margin="0,12,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="White"
+                    CornerRadius="10"
+                    Padding="25"
+                    Margin="15,0,0,15">
+
+                <StackPanel>
+                    <TextBlock Text="Teilnehmer"
+                               FontSize="17"
+                               Foreground="#667085"/>
+
+                    <TextBlock 
+                        x:Name="txtAnzahlTeilnehmer"
+                        Text="85"
+                               FontSize="36"
+                               FontWeight="Bold"
+                               Foreground="#12345A"
+                               Margin="0,12,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="White"
+                    CornerRadius="10"
+                    Padding="25"
+                    Margin="0,15,15,0">
+
+                <StackPanel>
+                    <TextBlock Text="Kursleiter"
+                               FontSize="17"
+                               Foreground="#667085"/>
+
+                    <TextBlock
+                        x:Name="txtAnzahlKursleiter"
+                        Text="8"
+                               FontSize="36"
+                               FontWeight="Bold"
+                               Foreground="#12345A"
+                               Margin="0,12,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="White"
+                    CornerRadius="10"
+                    Padding="25"
+                    Margin="15,15,0,0">
+
+                <StackPanel>
+                    <TextBlock
+                        
+                        Text="Anmeldungen"
+                               FontSize="17"
+                               Foreground="#667085"/>
+
+                    <TextBlock 
+                        x:Name="txtAnzahlAnmeldungen"
+                        Text="64"
+                               FontSize="36"
+                               FontWeight="Bold"
+                               Foreground="#12345A"
+                               Margin="0,12,0,0"/>
+                </StackPanel>
+            </Border>
+
+        </UniformGrid>
+
+    </StackPanel>
+
+</UserControl>

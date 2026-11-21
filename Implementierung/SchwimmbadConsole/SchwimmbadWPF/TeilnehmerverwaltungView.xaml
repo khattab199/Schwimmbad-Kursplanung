@@ -1,0 +1,112 @@
+﻿<UserControl x:Class="SchwimmbadWPF.TeilnehmerverwaltungView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="Auto"
+             Height="Auto">
+
+    <Grid Background="#F5F7FA">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Überschrift -->
+        <StackPanel Grid.Row="0"
+                    Margin="0,0,0,25">
+
+            <TextBlock Text="Teilnehmerverwaltung"
+                       FontSize="30"
+                       FontWeight="Bold"
+                       Foreground="#12345A"/>
+
+            <TextBlock Text="Hier können Sie alle Schwimmschüler verwalten."
+                       FontSize="15"
+                       Foreground="#667085"
+                       Margin="0,8,0,0"/>
+
+        </StackPanel>
+
+        <!-- Aktionsbereich -->
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    Margin="0,0,0,20">
+
+            <Button Content="Neuen Teilnehmer anmelden"
+                    Width="200"
+                    Height="40"
+                    Background="#12345A"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontSize="14"/>
+
+            <Button Content="Teilnehmer bearbeiten"
+                    Width="180"
+                    Height="40"
+                    Margin="10,0,0,0"
+                    Background="#28517D"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontSize="14"/>
+
+            <Button Content="Teilnehmer löschen"
+                    Width="160"
+                    Height="40"
+                    Margin="10,0,0,0"
+                    Background="#B42318"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontSize="14"/>
+
+        </StackPanel>
+
+        <!-- Teilnehmertabelle -->
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="10"
+                Padding="20">
+
+            <DataGrid 
+                 x:Name="dgTeilnehmer"
+                AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      BorderThickness="0">
+
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID"
+                        Binding="{Binding TeilnehmerID}"
+                        Width="50"/>
+
+                    <DataGridTextColumn Header="Vorname"
+                        Binding="{Binding Vorname}"
+                        Width="*"/>
+
+                    <DataGridTextColumn Header="Nachname"
+                        Binding="{Binding Nachname}"
+                        Width="*"/>
+
+                    <DataGridTextColumn Header="Geburtsdatum"
+                        Binding="{Binding Geburtsdatum, StringFormat={}{0:dd.MM.yyyy}}"
+                        Width="120"/>
+
+                    <DataGridTextColumn Header="Telefon"
+                        Binding="{Binding Telefon}"
+                        Width="130"/>
+
+                    <DataGridTextColumn Header="E-Mail"
+                        Binding="{Binding Email}"
+                        Width="*"/>
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>

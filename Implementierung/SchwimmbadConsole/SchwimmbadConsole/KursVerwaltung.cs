@@ -226,6 +226,7 @@ namespace SchwimmbadConsole
         }
 
 
+
         public void AlleKurseAnzeigen(List<Kurs> kurse)
         {
             Console.Clear();
@@ -238,28 +239,50 @@ namespace SchwimmbadConsole
                 return;
             }
 
+            // Alle Teilnehmer aus der Datei laden
+            List<Teilnehmer> teilnehmerListe =
+                teilnehmerDatenzugriff.TeilnehmerLaden();
+
+            // Tabellenüberschrift
             Console.WriteLine(
-                "{0,-5} {1,-22} {2,-12} {3,-8} {4,-8} {5,-12}",
+                "{0,-5} {1,-22} {2,-12} {3,-8} {4,-8} {5,-10} {6,-10} {7,-10}",
                 "ID", "Kursname", "Wochentag",
-                "Beginn", "Ende", "Max. TN"
+                "Beginn", "Ende", "Max. TN", "Angemeldet", "Freie Plätze"
             );
 
-            Console.WriteLine(new string('-', 75));
+            Console.WriteLine(new string('-', 105));
 
             foreach (Kurs kurs in kurse)
             {
+                // Angemeldete Teilnehmer für diesen Kurs zählen
+                int angemeldeteTeilnehmer = teilnehmerListe.Count(
+                    t => t.KursID == kurs.KursID);
+
+                // Freie Plätze berechnen
+                int freiePlaetze = kurs.MaxTeilnehmer - angemeldeteTeilnehmer;
+
                 Console.WriteLine(
-                    "{0,-5} {1,-22} {2,-12} {3,-8} {4,-8} {5,-12}",
+                    "{0,-5} {1,-22} {2,-12} {3,-8} {4,-8} {5,-10} {6,-10} {7,-10}",
                     kurs.KursID,
                     kurs.Kursname,
                     kurs.Wochentag,
                     kurs.Beginn,
                     kurs.Ende,
-                    kurs.MaxTeilnehmer
+                    kurs.MaxTeilnehmer,
+                    angemeldeteTeilnehmer,
+                    freiePlaetze
                 );
             }
 
-            Console.WriteLine("==================================");
+            Console.WriteLine(new string('-', 105));
         }
+
+
+
+
+
+
+
+
     }
 }

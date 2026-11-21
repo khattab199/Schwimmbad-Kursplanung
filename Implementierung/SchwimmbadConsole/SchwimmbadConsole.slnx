@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="SchwimmbadConsole/SchwimmbadConsole.csproj" />
+  <Project Path="SchwimmbadWPF/SchwimmbadWPF.csproj" Id="1c0b81d6-1e5e-42db-abfb-a670d60516d6" />
 </Solution>
