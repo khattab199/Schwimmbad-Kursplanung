@@ -39,7 +39,9 @@
                     Background="#12345A"
                     Foreground="White"
                     BorderThickness="0"
-                    FontSize="14"/>
+                    FontSize="14"
+                    Click="btnNeuerKurs_Click"
+                    />
 
             <Button Content="Kurs bearbeiten"
                     Width="150"
@@ -48,7 +50,9 @@
                     Background="#28517D"
                     Foreground="White"
                     BorderThickness="0"
-                    FontSize="14"/>
+                    FontSize="14"
+                    Click="btnKursBearbeiten_Click"
+                    />
 
             <Button Content="Kurs löschen"
                     Width="130"
@@ -57,7 +61,9 @@
                     Background="#B42318"
                     Foreground="White"
                     BorderThickness="0"
-                    FontSize="14"/>
+                    FontSize="14"
+                    Click="btnKursLoeschen_Click"
+                    />
 
         </StackPanel>
 
@@ -83,6 +89,20 @@
                     <DataGridTextColumn Header="Kursname"
                         Binding="{Binding Kursname}"
                         Width="*"/>
+                    
+                    <DataGridTextColumn Header="Beschreibung"
+                    Binding="{Binding Beschreibung}"
+                    Width="2*"/>
+
+                    <!-- Startdatum des Kurses anzeigen -->
+                    <DataGridTextColumn Header="Startdatum"
+                    Binding="{Binding Startdatum, StringFormat={}{0:dd.MM.yyyy}}"
+                    Width="*"/>
+
+                    <!-- Enddatum des Kurses anzeigen -->
+                    <DataGridTextColumn Header="Enddatum"
+                    Binding="{Binding Enddatum, StringFormat={}{0:dd.MM.yyyy}}"
+                    Width="*"/>
 
                     <DataGridTextColumn Header="Wochentag"
                         Binding="{Binding Wochentag}"
@@ -102,7 +122,7 @@
                 </DataGrid.Columns>
 
             </DataGrid>
-
+    
         </Border>
 
     </Grid>
