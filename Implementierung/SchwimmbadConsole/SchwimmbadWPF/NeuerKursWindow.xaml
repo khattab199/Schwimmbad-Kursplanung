@@ -1,0 +1,83 @@
+﻿<Window x:Class="SchwimmbadWPF.NeuerKursWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Neuen Kurs anlegen"
+        Height="600"
+        Width="500"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F5F7FA">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="30">
+
+            <TextBlock Text="Neuen Schwimmkurs anlegen"
+                       FontSize="25"
+                       FontWeight="Bold"
+                       Foreground="#12345A"
+                       Margin="0,0,0,25"/>
+
+            <TextBlock Text="Kursname"/>
+            <TextBox x:Name="txtKursname"
+                     Height="35"
+                     Margin="0,5,0,15"/>
+
+            <TextBlock Text="Beschreibung"/>
+            <TextBox x:Name="txtBeschreibung"
+                     Height="60"
+                     Margin="0,5,0,15"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"/>
+
+            <TextBlock Text="Startdatum (TT.MM.JJJJ)"/>
+            <DatePicker x:Name="dpStartdatum"
+                        Height="35"
+                        Margin="0,5,0,15"/>
+
+            <TextBlock Text="Enddatum (TT.MM.JJJJ)"/>
+            <DatePicker x:Name="dpEnddatum"
+                        Height="35"
+                        Margin="0,5,0,15"/>
+
+            <TextBlock Text="Wochentag"/>
+            <ComboBox x:Name="cmbWochentag"
+                      Height="35"
+                      Margin="0,5,0,15">
+                <ComboBoxItem Content="Montag"/>
+                <ComboBoxItem Content="Dienstag"/>
+                <ComboBoxItem Content="Mittwoch"/>
+                <ComboBoxItem Content="Donnerstag"/>
+                <ComboBoxItem Content="Freitag"/>
+                <ComboBoxItem Content="Samstag"/>
+                <ComboBoxItem Content="Sonntag"/>
+            </ComboBox>
+
+            <TextBlock Text="Anfangszeit (Uhrzeit)"/>
+            <TextBox x:Name="txtAnfangszeit"
+                     Height="35"
+                     Margin="0,5,0,15"
+                     Text="09:00"/>
+
+            <TextBlock Text="Endzeit (Uhrzeit)"/>
+            <TextBox x:Name="txtEndzeit"
+                     Height="35"
+                     Margin="0,5,0,15"
+                     Text="10:00"/>
+
+            <TextBlock Text="Maximale Teilnehmerzahl"/>
+            <TextBox x:Name="txtMaxTeilnehmer"
+                     Height="35"
+                     Margin="0,5,0,25"/>
+
+            <Button Content="Kurs speichern"
+                    Height="45"
+                    Background="#12345A"
+                    Foreground="White"
+                    FontSize="15"
+                    BorderThickness="0"
+                    Click="btnKursSpeichern_Click"
+                    />
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>

@@ -26,23 +26,7 @@ namespace SchwimmbadWPF
 
             InhaltBereich.Content = new DashboardView();
 
-            try
-            {
-                Daten.DatenbankVerbindung db = new Daten.DatenbankVerbindung();
-
-                using (var verbindung = db.VerbindungOeffnen())
-                {
-                    MessageBox.Show(
-                        "Verbindung zur SchwimmbadDB erfolgreich!",
-                        "Datenbanktest");
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    "Datenbankverbindung fehlgeschlagen:\n" + ex.Message,
-                    "Fehler");
-            }
+            
         }
 
 

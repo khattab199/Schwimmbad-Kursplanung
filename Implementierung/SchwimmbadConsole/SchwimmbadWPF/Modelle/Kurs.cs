@@ -1,4 +1,6 @@
 ﻿
+using System;
+
 namespace SchwimmbadWPF.Modelle
 {
     public class Kurs
@@ -14,5 +16,11 @@ namespace SchwimmbadWPF.Modelle
         public string Ende { get; set; }
 
         public int MaxTeilnehmer { get; set; }
+
+        public string Beschreibung { get; set; }
+
+        public DateTime Startdatum { get; set; }
+
+        public DateTime Enddatum { get; set; }
     }
 }
