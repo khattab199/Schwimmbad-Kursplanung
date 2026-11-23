@@ -16,5 +16,12 @@ namespace SchwimmbadWPF.Modelle
         public string Telefon { get; set; }
 
         public string Email { get; set; }
+
+
+        // ID des Kurses, für den der Teilnehmer angemeldet ist
+        public int KursID { get; set; }
+
+        // Name des angemeldeten Schwimmkurses
+        public string Kursname { get; set; }
     }
 }

@@ -39,7 +39,9 @@
                     Background="#12345A"
                     Foreground="White"
                     BorderThickness="0"
-                    FontSize="14"/>
+                    FontSize="14"
+                    Click="btnNeuerTeilnehmer_Click"
+                    />
 
             <Button Content="Teilnehmer bearbeiten"
                     Width="180"
@@ -48,7 +50,9 @@
                     Background="#28517D"
                     Foreground="White"
                     BorderThickness="0"
-                    FontSize="14"/>
+                    FontSize="14"
+                    Click="btnTeilnehmerBearbeiten_Click"
+                    />
 
             <Button Content="Teilnehmer löschen"
                     Width="160"
@@ -57,7 +61,9 @@
                     Background="#B42318"
                     Foreground="White"
                     BorderThickness="0"
-                    FontSize="14"/>
+                    FontSize="14"
+                    Click="btnTeilnehmerLoeschen_Click"
+                    />
 
         </StackPanel>
 
@@ -90,6 +96,11 @@
                         Binding="{Binding Nachname}"
                         Width="*"/>
 
+                    <!-- Angemeldeten Schwimmkurs anzeigen -->
+                    <DataGridTextColumn Header="Schwimmkurs"
+                    Binding="{Binding Kursname}"
+                    Width="*"/>
+
                     <DataGridTextColumn Header="Geburtsdatum"
                         Binding="{Binding Geburtsdatum, StringFormat={}{0:dd.MM.yyyy}}"
                         Width="120"/>
@@ -101,6 +112,9 @@
                     <DataGridTextColumn Header="E-Mail"
                         Binding="{Binding Email}"
                         Width="*"/>
+                    
+                    
+                    
                 </DataGrid.Columns>
 
             </DataGrid>

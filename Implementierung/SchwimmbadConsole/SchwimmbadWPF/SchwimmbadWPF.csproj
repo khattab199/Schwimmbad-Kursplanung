@@ -68,6 +68,9 @@
     <Compile Include="NeuerKursWindow.xaml.cs">
       <DependentUpon>NeuerKursWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="NeuerTeilnehmerWindow.xaml.cs">
+      <DependentUpon>NeuerTeilnehmerWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="TeilnehmerverwaltungView.xaml.cs">
       <DependentUpon>TeilnehmerverwaltungView.xaml</DependentUpon>
     </Compile>
@@ -102,6 +105,10 @@
       <SubType>Code</SubType>
     </Compile>
     <Page Include="NeuerKursWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="NeuerTeilnehmerWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
