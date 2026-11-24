@@ -25,7 +25,7 @@
         </StackPanel>
 
         <!-- Schaltflächen -->
-        <StackPanel Grid.Row="1"
+        <WrapPanel Grid.Row="1"
                     Orientation="Horizontal"
                     Margin="0,0,0,20">
 
@@ -35,7 +35,9 @@
                     Background="#12345A"
                     Foreground="White"
                     BorderThickness="0"
-                    FontSize="14"/>
+                    FontSize="14"
+                     Click="btnNeuerKursleiter_Click"
+                    />
 
             <Button Content="Kursleiter bearbeiten"
                     Width="180"
@@ -44,7 +46,9 @@
                     Background="#28517D"
                     Foreground="White"
                     BorderThickness="0"
-                    FontSize="14"/>
+                    FontSize="14"
+                    Click="btnKursleiterBearbeiten_Click"
+                    />
 
             <Button Content="Kursleiter löschen"
                     Width="160"
@@ -53,48 +57,109 @@
                     Background="#B42318"
                     Foreground="White"
                     BorderThickness="0"
-                    FontSize="14"/>
-        </StackPanel>
+                    FontSize="14"
+                     Click="btnKursleiterLoeschen_Click"
+                    />
+
+            <!-- Kursleiter einem Schwimmkurs zuordnen -->
+            <Button Content="Kurs zuordnen"
+                    Width="150"
+                    Height="40"
+                    Margin="10,0,0,0"
+                    Background="#28517D"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontSize="14"
+                    Click="btnKursZuordnen_Click"
+                    />
+
+
+
+        </WrapPanel>
 
         <!-- Tabelle -->
-        <Border Grid.Row="2"
-                Background="White"
-                CornerRadius="10"
-                Padding="20">
 
-            <DataGrid 
-                x:Name="dgKursleiter"
-                AutoGenerateColumns="False"
-                      IsReadOnly="True"
-                      CanUserAddRows="False"
-                      HeadersVisibility="Column"
-                      GridLinesVisibility="Horizontal"
-                      BorderThickness="0">
+        <!-- Bereich mit zwei Tabellen -->
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
 
+            <!-- Tabelle aller Kursleiter -->
+            <Border Grid.Row="0"
+            Background="White"
+            CornerRadius="10"
+            Padding="15"
+            Margin="0,0,0,10">
 
-                <DataGrid.Columns>
-                    <DataGridTextColumn Header="ID"
-                        Binding="{Binding KursleiterID}"
-                        Width="60"/>
+                <DataGrid x:Name="dgKursleiter"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal"
+                  BorderThickness="0">
 
-                    <DataGridTextColumn Header="Vorname"
-                        Binding="{Binding Vorname}"
-                        Width="*"/>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID"
+                    Binding="{Binding KursleiterID}"
+                    Width="60"/>
 
-                    <DataGridTextColumn Header="Nachname"
-                        Binding="{Binding Nachname}"
-                        Width="*"/>
+                        <DataGridTextColumn Header="Vorname"
+                    Binding="{Binding Vorname}"
+                    Width="*"/>
 
-                    <DataGridTextColumn Header="Telefon"
-                        Binding="{Binding Telefon}"
-                        Width="150"/>
+                        <DataGridTextColumn Header="Nachname"
+                    Binding="{Binding Nachname}"
+                    Width="*"/>
 
-                    <DataGridTextColumn Header="E-Mail"
-                        Binding="{Binding Email}"
-                        Width="*"/>
-                </DataGrid.Columns>
+                        <DataGridTextColumn Header="Telefon"
+                    Binding="{Binding Telefon}"
+                    Width="150"/>
 
-            </DataGrid>
-        </Border>
+                        <DataGridTextColumn Header="E-Mail"
+                    Binding="{Binding Email}"
+                    Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+
+            <!-- Tabelle aller Kursleiter-Kurs-Zuordnungen -->
+            <Border Grid.Row="1"
+            Background="White"
+            CornerRadius="10"
+            Padding="15"
+            Margin="0,10,0,0">
+
+                <DataGrid x:Name="dgZuordnungen"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal"
+                  BorderThickness="0">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Kursleiter"
+                    Binding="{Binding Vorname}"
+                    Width="*"/>
+
+                        <DataGridTextColumn Header="Nachname"
+                    Binding="{Binding Nachname}"
+                    Width="*"/>
+
+                        <DataGridTextColumn Header="Schwimmkurs"
+                    Binding="{Binding Kursname}"
+                    Width="*"/>
+
+                        <DataGridTextColumn Header="Kurs-ID"
+                    Binding="{Binding KursID}"
+                    Width="80"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </Grid>
+
     </Grid>
 </UserControl>
